@@ -1523,11 +1523,20 @@ export interface IEVDOptions {
   assumeSymmetric?: boolean;
 }
 
+type EVDMatrix = Pick<
+  AbstractMatrix,
+  'columns' | 'get' | 'isSquare' | 'isEmpty' | 'isSymmetric'
+> & {
+  /** Matrix identifier used at runtime. Compatible matrices use 'Matrix'. */
+  readonly klass: string;
+};
+
 /**
  * @link https://github.com/lutzroeder/Mapack/blob/master/Source/EigenvalueDecomposition.cs
  */
 export class EigenvalueDecomposition {
-  constructor(value: MaybeMatrix, options?: IEVDOptions);
+  /** Accepts dense and compatible sparse matrices, such as ml-sparse-matrix. */
+  constructor(value: MaybeMatrix | EVDMatrix, options?: IEVDOptions);
   readonly diagonalMatrix: Matrix;
   readonly eigenvectorMatrix: Matrix;
   readonly imaginaryEigenvalues: number[];

@@ -1,4 +1,5 @@
 import { toBeDeepCloseTo } from 'jest-matcher-deep-close-to';
+import { SparseMatrix } from 'ml-sparse-matrix';
 import { XSadd } from 'ml-xsadd';
 import { describe, it, expect } from 'vitest';
 
@@ -23,6 +24,21 @@ describe('Eigenvalue decomposition', () => {
   it('empty matrix', () => {
     const matrix = new Matrix([]);
     expect(() => new EVD(matrix)).toThrow('Matrix must be non-empty');
+  });
+
+  it('accepts a SparseMatrix directly', () => {
+    const data = [
+      [2, 0, 0],
+      [0, 3, 1],
+      [0, 1, 3],
+    ];
+    const sparse = new SparseMatrix(data);
+    const expected = new EVD(data);
+    const evd = new EVD(sparse);
+    expect(evd.realEigenvalues).toStrictEqual(expected.realEigenvalues);
+    expect(evd.eigenvectorMatrix.to2DArray()).toStrictEqual(
+      expected.eigenvectorMatrix.to2DArray(),
+    );
   });
 
   it('symmetric matrix: A·V = V·D and V is orthogonal', () => {
