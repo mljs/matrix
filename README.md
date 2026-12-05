@@ -23,6 +23,10 @@ Matrix manipulation and computation library.
 
 `$ npm install ml-matrix`
 
+### Node.js compatibility
+
+The [Node.js CI workflow][ci-url] shows which Node.js versions run the test suite. The published package uses the logical assignment operator (`&&=`), which Node.js 14 cannot parse.
+
 ## Usage
 
 ### As an ES module
