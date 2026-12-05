@@ -34,6 +34,46 @@ describe('Singular value decomposition', () => {
     );
   });
 
+  it.each([
+    [
+      'rank one',
+      [
+        [1, 2, 3, 4],
+        [2, 4, 6, 8],
+      ],
+      1,
+    ],
+    [
+      'full row rank',
+      [
+        [1, 2, 3, 4, 0],
+        [2, 0, -1, 2, 3],
+      ],
+      2,
+    ],
+    ['one row', [[1, 2, 3, 4]], 1],
+  ])(
+    'returns a complete null space for a wide matrix with %s',
+    (_, data, rank) => {
+      const matrix = new Matrix(data);
+      const svd = new SVD(matrix);
+      const vectors = svd.rightSingularVectors;
+      const n = matrix.columns;
+      const basis = vectors.subMatrix(0, n - 1, svd.rank, n - 1);
+
+      expect(svd.rank).toBe(rank);
+      expect(vectors.transpose().mmul(vectors).to2DArray()).toBeDeepCloseTo(
+        Matrix.eye(n).to2DArray(),
+        12,
+      );
+      expect(basis.columns).toBe(n - rank);
+      expect(matrix.mmul(basis).to2DArray()).toBeDeepCloseTo(
+        Matrix.zeros(matrix.rows, n - rank).to2DArray(),
+        12,
+      );
+    },
+  );
+
   describe('inverse', () => {
     let value = new Matrix([
       [1, 1],

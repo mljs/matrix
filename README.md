@@ -234,6 +234,26 @@ var error = Matrix.sub(B, A.mmul(x)); // The error enables to evaluate the solut
 ```
 #### Decompositions
 
+##### Singular Value Decomposition
+
+For an `m × n` matrix with more columns than rows, the default decomposition returns an `n × n` matrix of right singular vectors. Columns starting at `svd.rank` form an orthonormal basis for the right null space. The diagonal array can have fewer entries than the right singular vector matrix has columns. Use the rank and the column count to select the basis.
+
+```js
+import { Matrix, SVD } from 'ml-matrix';
+
+const A = new Matrix([
+  [1, 2, 3, 4],
+  [2, 4, 6, 8],
+]);
+
+const svd = new SVD(A);
+const V = svd.rightSingularVectors;
+const basis = V.subMatrix(0, V.rows - 1, svd.rank, V.columns - 1);
+// basis has three columns, and A.mmul(basis) is zero up to rounding.
+```
+
+With `autoTranspose: true`, the decomposition of a wide matrix returns only `m` right singular vectors. Use the default when you need the entire right null space.
+
 ##### QR Decomposition
 ```js
 var A = new Matrix([

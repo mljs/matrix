@@ -371,7 +371,7 @@ export default class SingularValueDecomposition {
           if (s[k] <= 0) {
             s[k] = s[k] < 0 ? -s[k] : 0;
             if (wantv) {
-              for (let i = 0; i <= pp; i++) {
+              for (let i = 0; i < n; i++) {
                 V.set(k, i, -V.get(k, i));
               }
             }
