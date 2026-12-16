@@ -775,6 +775,17 @@ describe('utility methods', () => {
     expect(matrix3.reducedEchelonForm().to2DArray()).toStrictEqual(result3);
   });
 
+  it('reduces a wide matrix with a pivot beyond the row count', () => {
+    const matrix = new Matrix([
+      [1, 2, 3, 4, 5],
+      [0, 0, 0, 1, 2],
+    ]);
+    expect(matrix.reducedEchelonForm().to2DArray()).toStrictEqual([
+      [1, 2, 3, 0, -3],
+      [0, 0, 0, 1, 2],
+    ]);
+  });
+
   it('isRowVector', () => {
     let m = new Matrix(1, 3);
     expect(m.isRowVector()).toBe(true);
