@@ -373,7 +373,7 @@ export class AbstractMatrix {
       } else {
         let p = 0;
         let pivot = false;
-        while (p < n && pivot === false) {
+        while (p < m && pivot === false) {
           if (result.get(h, p) === 1) {
             pivot = true;
           } else {
