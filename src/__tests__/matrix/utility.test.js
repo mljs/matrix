@@ -159,6 +159,24 @@ describe('utility methods', () => {
     expect(new Matrix(0, 0).norm()).toBe(0);
   });
 
+  it.each([1e200, 1e-200])(
+    'keeps the Frobenius norm stable at scale %s',
+    (scale) => {
+      const matrix = new Matrix([
+        [0, -3 * scale],
+        [4 * scale, 0],
+      ]);
+      expect(matrix.norm() / scale).toBeCloseTo(5, 14);
+      expect(matrix.transpose().norm('frobenius') / scale).toBeCloseTo(5, 14);
+    },
+  );
+
+  it('handles zero and non-finite entries in the Frobenius norm', () => {
+    expect(Matrix.zeros(2, 3).norm()).toBe(0);
+    expect(new Matrix([[Infinity, -Infinity]]).norm()).toBe(Infinity);
+    expect(new Matrix([[Infinity, NaN]]).norm()).toBeNaN();
+  });
+
   it('norm max', () => {
     let m1 = new Matrix([
       [1, 1, 1],
