@@ -840,8 +840,27 @@ export class AbstractMatrix {
     switch (type) {
       case 'max':
         return Matrix.abs(this).max();
-      case 'frobenius':
-        return Math.sqrt(this.dot(this));
+      case 'frobenius': {
+        // Keep the sum of squares relative to the largest magnitude seen.
+        let scale = 0;
+        let sum = 0;
+        for (let i = 0; i < this.rows; i++) {
+          for (let j = 0; j < this.columns; j++) {
+            const value = Math.abs(this.get(i, j));
+            if (value === 0) continue;
+            if (value > scale) {
+              sum = 1 + sum * (scale / value) ** 2;
+              scale = value;
+            } else if (value === scale) {
+              // Avoid Infinity / Infinity for repeated infinite entries.
+              sum++;
+            } else {
+              sum += (value / scale) ** 2;
+            }
+          }
+        }
+        return scale * Math.sqrt(sum);
+      }
       default:
         throw new RangeError(`unknown norm type: ${type}`);
     }
