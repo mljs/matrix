@@ -733,6 +733,28 @@ describe('utility methods', () => {
     expect(matrix2.isReducedEchelonForm()).toBe(false);
   });
 
+  it('allows nonzero entries in free columns of reduced echelon forms', () => {
+    const wide = new Matrix([
+      [1, 2, 0, 3],
+      [0, 0, 1, 4],
+    ]);
+    expect(wide.isReducedEchelonForm()).toBe(true);
+  });
+
+  it('rejects a nonzero entry above a pivot beyond the row count', () => {
+    const wide = new Matrix([
+      [1, 0, 5],
+      [0, 0, 1],
+    ]);
+    expect(wide.isReducedEchelonForm()).toBe(false);
+  });
+
+  it('allows only trailing zero rows in reduced echelon forms', () => {
+    const tall = new Matrix([[1], [0], [0]]);
+    expect(tall.isReducedEchelonForm()).toBe(true);
+    expect(new Matrix([[0], [1]]).isReducedEchelonForm()).toBe(false);
+  });
+
   it('echelonForm', () => {
     const matrix = new Matrix([
       [1, 3],

@@ -300,33 +300,29 @@ export class AbstractMatrix {
   }
 
   isReducedEchelonForm() {
-    let i = 0;
-    let j = 0;
     let previousColumn = -1;
-    let isReducedEchelonForm = true;
-    let checked = false;
-    while (i < this.rows && isReducedEchelonForm) {
-      j = 0;
-      checked = false;
-      while (j < this.columns && checked === false) {
-        if (this.get(i, j) === 0) {
-          j++;
-        } else if (this.get(i, j) === 1 && j > previousColumn) {
-          checked = true;
-          previousColumn = j;
-        } else {
-          isReducedEchelonForm = false;
-          checked = true;
+    for (let row = 0; row < this.rows; row++) {
+      let column = 0;
+      while (column < this.columns && this.get(row, column) === 0) {
+        column++;
+      }
+      if (column === this.columns) {
+        // No subsequent row may have a pivot after a zero row.
+        previousColumn = this.columns;
+        continue;
+      }
+      if (column <= previousColumn || this.get(row, column) !== 1) {
+        return false;
+      }
+      // Increasing pivot positions already ensure zeros below each pivot.
+      for (let above = 0; above < row; above++) {
+        if (this.get(above, column) !== 0) {
+          return false;
         }
       }
-      for (let k = j + 1; k < this.rows; k++) {
-        if (this.get(i, k) !== 0) {
-          isReducedEchelonForm = false;
-        }
-      }
-      i++;
+      previousColumn = column;
     }
-    return isReducedEchelonForm;
+    return true;
   }
 
   echelonForm() {
