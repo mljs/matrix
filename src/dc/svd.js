@@ -37,7 +37,7 @@ export default class SingularValueDecomposition {
         );
         at = value.transpose();
       } else {
-        at = value.clone();
+        at = new Matrix(value);
         m = value.columns;
         n = value.rows;
         swapped = true;
