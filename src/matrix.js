@@ -945,12 +945,16 @@ export class AbstractMatrix {
     const result = new Matrix(n, p);
     const otherRow = new Float64Array(p);
     for (let r = 0; r < this.rows; r++) {
+      let hasNonFinite = false;
       for (let j = 0; j < p; j++) {
-        otherRow[j] = other.get(r, j);
+        const value = other.get(r, j);
+        otherRow[j] = value;
+        if (!Number.isFinite(value)) hasNonFinite = true;
       }
       for (let i = 0; i < n; i++) {
         const value = this.get(r, i);
-        if (value === 0) continue;
+        // Unlike a finite product, zero times NaN or infinity contributes NaN.
+        if (value === 0 && !hasNonFinite) continue;
         const resultRow = result.data[i];
         for (let j = 0; j < p; j++) {
           resultRow[j] += value * otherRow[j];

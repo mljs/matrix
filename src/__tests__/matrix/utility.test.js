@@ -490,6 +490,24 @@ describe('utility methods', () => {
     );
   });
 
+  it.each([NaN, Infinity, -Infinity])(
+    'transposeMultiply preserves non-finite products with zero (%s)',
+    (value) => {
+      let a = new Matrix([
+        [0, 2],
+        [1, 0],
+      ]);
+      let b = new Matrix([
+        [value, 3],
+        [7, 5],
+      ]);
+      expect(a.transposeMultiply(b).to2DArray()).toStrictEqual([
+        [NaN, 5],
+        [2 * value, 6],
+      ]);
+    },
+  );
+
   it('transposeMultiply throws on row mismatch', () => {
     let a = new Matrix([[1, 2, 3]]);
     let b = new Matrix([
