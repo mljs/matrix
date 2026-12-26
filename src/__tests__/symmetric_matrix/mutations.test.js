@@ -1,8 +1,25 @@
 import { describe, it, expect } from 'vitest';
 
-import { SymmetricMatrix } from '../../index';
+import { Matrix, SymmetricMatrix } from '../../index';
 
 describe('Symmetric mutation', () => {
+  it.each([
+    Float64Array.of(4, 5, 6),
+    Matrix.columnVector([4, 5, 6]),
+    { 0: 4, 1: 5, 2: 6, length: 3 },
+  ])('inserts an array-like or matrix vector without changing it', (input) => {
+    const matrix = SymmetricMatrix.zeros(2);
+    matrix.addCross(1, input);
+    expect(matrix.to2DArray()).toStrictEqual([
+      [0, 4, 0],
+      [4, 5, 6],
+      [0, 6, 0],
+    ]);
+    expect(
+      Matrix.isMatrix(input) ? input.to1DArray() : Array.from(input),
+    ).toStrictEqual([4, 5, 6]);
+  });
+
   it('addSide', () => {
     const matrix = new SymmetricMatrix([
       [0, 1, 2],

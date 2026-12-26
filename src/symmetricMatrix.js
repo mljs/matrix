@@ -2,6 +2,7 @@
  * @typedef {0 | 1 | number | boolean} Mask
  */
 import Matrix, { AbstractMatrix } from './matrix';
+import { copyVector } from './util';
 
 export class SymmetricMatrix extends AbstractMatrix {
   /** @type {Matrix} */
@@ -116,7 +117,7 @@ export class SymmetricMatrix extends AbstractMatrix {
       index = this.diagonalSize;
     }
 
-    const row = array.slice();
+    const row = copyVector(array);
     row.splice(index, 1);
 
     this.#matrix.addRow(index, row);

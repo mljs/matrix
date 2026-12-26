@@ -1,4 +1,5 @@
 import { SymmetricMatrix } from './symmetricMatrix';
+import { copyVector } from './util';
 
 export class DistanceMatrix extends SymmetricMatrix {
   /**
@@ -37,7 +38,7 @@ export class DistanceMatrix extends SymmetricMatrix {
     }
 
     // ensure distance
-    array = array.slice();
+    array = copyVector(array);
     array[index] = 0;
 
     return super.addCross(index, array);
