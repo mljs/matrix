@@ -1,5 +1,9 @@
 import { isAnyArray } from 'is-any-array';
 
+export function copyVector(vector) {
+  return vector.to1DArray ? vector.to1DArray() : Array.from(vector);
+}
+
 /**
  * @private
  * Check that a row index is not out of bounds
