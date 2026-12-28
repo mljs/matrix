@@ -336,7 +336,7 @@ export class AbstractMatrix {
     while (h < result.rows && k < result.columns) {
       let iMax = h;
       for (let i = h; i < result.rows; i++) {
-        if (result.get(i, k) > result.get(iMax, k)) {
+        if (Math.abs(result.get(i, k)) > Math.abs(result.get(iMax, k))) {
           iMax = i;
         }
       }
