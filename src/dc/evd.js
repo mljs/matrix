@@ -576,15 +576,12 @@ function hqr2(nn, e, d, V, H) {
           q = H.get(k + 1, k - 1);
           r = notlast ? H.get(k + 2, k - 1) : 0;
           x = Math.abs(p) + Math.abs(q) + Math.abs(r);
-          if (x !== 0) {
-            p = p / x;
-            q = q / x;
-            r = r / x;
+          if (x === 0) {
+            continue;
           }
-        }
-
-        if (x === 0) {
-          break;
+          p = p / x;
+          q = q / x;
+          r = r / x;
         }
 
         s = Math.sqrt(p * p + q * q + r * r);
