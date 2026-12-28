@@ -97,4 +97,22 @@ describe('Eigenvalue decomposition', () => {
       evd.imaginaryEigenvalues.slice().sort((a, b) => a - b),
     ).toBeDeepCloseTo([-1, 1], 8);
   });
+
+  it('non-symmetric matrix with a zero on the diagonal', () => {
+    const matrix = new Matrix([
+      [-1, 0, 3],
+      [3, 0, 3],
+      [0, -3, 0],
+    ]);
+    const evd = new EVD(matrix);
+    const V = evd.eigenvectorMatrix;
+    expect(matrix.mmul(V).to2DArray()).toBeDeepCloseTo(
+      V.mmul(evd.diagonalMatrix).to2DArray(),
+      8,
+    );
+    expect(evd.realEigenvalues).toBeDeepCloseTo(
+      [-2.67258278, 0.83629139, 0.83629139],
+      7,
+    );
+  });
 });
