@@ -745,6 +745,21 @@ describe('utility methods', () => {
     expect(matrix.echelonForm().to2DArray()).toStrictEqual(result);
   });
 
+  it('echelonForm and reducedEchelonForm with a column without positive values', () => {
+    const matrix = new Matrix([
+      [0, 4],
+      [-2, 6],
+    ]);
+    expect(matrix.echelonForm().to2DArray()).toStrictEqual([
+      [1, -3],
+      [0, 1],
+    ]);
+    expect(matrix.reducedEchelonForm().to2DArray()).toStrictEqual([
+      [1, 0],
+      [0, 1],
+    ]);
+  });
+
   it('reducedEchelonForm', () => {
     const matrix = new Matrix([
       [1, 3],
