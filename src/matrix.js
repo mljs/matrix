@@ -275,58 +275,35 @@ export class AbstractMatrix {
   }
 
   isEchelonForm() {
-    let i = 0;
-    let j = 0;
     let previousColumn = -1;
-    let isEchelonForm = true;
-    let checked = false;
-    while (i < this.rows && isEchelonForm) {
-      j = 0;
-      checked = false;
-      while (j < this.columns && checked === false) {
-        if (this.get(i, j) === 0) {
-          j++;
-        } else if (this.get(i, j) === 1 && j > previousColumn) {
-          checked = true;
-          previousColumn = j;
-        } else {
-          isEchelonForm = false;
-          checked = true;
-        }
+    for (let i = 0; i < this.rows; i++) {
+      let j = 0;
+      while (j < this.columns && this.get(i, j) === 0) j++;
+      if (j === this.columns) {
+        // only zero rows may follow a zero row
+        previousColumn = this.columns;
+      } else if (this.get(i, j) === 1 && j > previousColumn) {
+        previousColumn = j;
+      } else {
+        return false;
       }
-      i++;
     }
-    return isEchelonForm;
+    return true;
   }
 
   isReducedEchelonForm() {
-    let i = 0;
-    let j = 0;
-    let previousColumn = -1;
-    let isReducedEchelonForm = true;
-    let checked = false;
-    while (i < this.rows && isReducedEchelonForm) {
-      j = 0;
-      checked = false;
-      while (j < this.columns && checked === false) {
-        if (this.get(i, j) === 0) {
-          j++;
-        } else if (this.get(i, j) === 1 && j > previousColumn) {
-          checked = true;
-          previousColumn = j;
-        } else {
-          isReducedEchelonForm = false;
-          checked = true;
-        }
+    if (!this.isEchelonForm()) return false;
+
+    for (let i = 1; i < this.rows; i++) {
+      let j = 0;
+      while (j < this.columns && this.get(i, j) === 0) j++;
+      if (j === this.columns) break;
+      // the echelon form already guarantees zeros below the leading 1
+      for (let k = 0; k < i; k++) {
+        if (this.get(k, j) !== 0) return false;
       }
-      for (let k = j + 1; k < this.rows; k++) {
-        if (this.get(i, k) !== 0) {
-          isReducedEchelonForm = false;
-        }
-      }
-      i++;
     }
-    return isReducedEchelonForm;
+    return true;
   }
 
   echelonForm() {

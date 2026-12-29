@@ -733,6 +733,47 @@ describe('utility methods', () => {
     expect(matrix2.isReducedEchelonForm()).toBe(false);
   });
 
+  it('isEchelonForm with zero rows', () => {
+    expect(
+      new Matrix([
+        [1, 2],
+        [0, 0],
+      ]).isEchelonForm(),
+    ).toBe(true);
+    expect(
+      new Matrix([
+        [0, 0],
+        [0, 1],
+      ]).isEchelonForm(),
+    ).toBe(false);
+  });
+
+  it.each([
+    [
+      [
+        [1, 2, 0],
+        [0, 0, 1],
+      ],
+    ],
+    [
+      [
+        [1, 0],
+        [0, 1],
+        [0, 0],
+      ],
+    ],
+  ])('isReducedEchelonForm accepts %j', (data) => {
+    expect(new Matrix(data).isReducedEchelonForm()).toBe(true);
+  });
+
+  it('isReducedEchelonForm rejects a value above a leading 1', () => {
+    const matrix = new Matrix([
+      [1, 0, 1],
+      [0, 0, 1],
+    ]);
+    expect(matrix.isReducedEchelonForm()).toBe(false);
+  });
+
   it('echelonForm', () => {
     const matrix = new Matrix([
       [1, 3],
