@@ -1,8 +1,23 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 
 import { Matrix, correlation } from '../..';
 
 describe('multivariate linear regression', () => {
+  it('reads the input only once for correlation with itself', () => {
+    const x = new Matrix([
+      [1, 3],
+      [2, 6],
+      [4, 2],
+    ]);
+    const reference = correlation(x, x.clone());
+    const entries = vi.spyOn(x, 'entries');
+    expect(correlation(x).to2DArray()).toStrictEqual(reference.to2DArray());
+    expect(entries).toHaveBeenCalledTimes(1);
+    entries.mockClear();
+    expect(correlation(x, x).to2DArray()).toStrictEqual(reference.to2DArray());
+    expect(entries).toHaveBeenCalledTimes(1);
+  });
+
   it('correlation should work with 1 or 2 matrix inputs', () => {
     let x = new Matrix([
       [1, 2, 3, 4, 5],

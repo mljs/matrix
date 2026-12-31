@@ -3,19 +3,17 @@ import { isAnyArray } from 'is-any-array';
 import Matrix from './matrix';
 
 export function covariance(xMatrix, yMatrix = xMatrix, options = {}) {
-  xMatrix = new Matrix(xMatrix);
-  let yIsSame = false;
+  let yIsSame = xMatrix === yMatrix;
   if (
     typeof yMatrix === 'object' &&
     !Matrix.isMatrix(yMatrix) &&
     !isAnyArray(yMatrix)
   ) {
     options = yMatrix;
-    yMatrix = xMatrix;
     yIsSame = true;
-  } else {
-    yMatrix = new Matrix(yMatrix);
   }
+  xMatrix = new Matrix(xMatrix);
+  yMatrix = yIsSame ? xMatrix : new Matrix(yMatrix);
   if (xMatrix.rows !== yMatrix.rows) {
     throw new TypeError('Both matrices must have the same number of rows');
   }
