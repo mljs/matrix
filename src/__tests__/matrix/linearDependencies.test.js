@@ -6,6 +6,24 @@ import { Matrix, linearDependencies } from '../..';
 expect.extend({ toBeDeepCloseTo });
 
 describe('Linear Dependencies', () => {
+  it('should return zero coefficients for a single row', () => {
+    expect(linearDependencies([[1, 2, 3]]).to2DArray()).toStrictEqual([[0]]);
+    expect(linearDependencies([[0, 0, 0]]).to2DArray()).toStrictEqual([[0]]);
+  });
+
+  it('should return zero coefficients for rows with no columns', () => {
+    expect(linearDependencies(new Matrix(2, 0)).to2DArray()).toStrictEqual([
+      [0, 0],
+      [0, 0],
+    ]);
+  });
+
+  it('should return an empty matrix for no rows', () => {
+    const result = linearDependencies(new Matrix(0, 3));
+    expect(result.rows).toBe(0);
+    expect(result.columns).toBe(0);
+  });
+
   it('should compute the rows dependencies', () => {
     const A = new Matrix([
       [2, 0, 0, 1],

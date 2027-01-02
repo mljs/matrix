@@ -37,6 +37,11 @@ export function linearDependencies(matrix, options = {}) {
 
   let n = matrix.rows;
   let results = new Matrix(n, n);
+  // A single row has no other rows to combine. With no columns, the
+  // minimum-norm solution is also the zero coefficient matrix.
+  if (n <= 1 || matrix.columns === 0) {
+    return results;
+  }
 
   for (let i = 0; i < n; i++) {
     let b = Matrix.columnVector(matrix.getRow(i));
